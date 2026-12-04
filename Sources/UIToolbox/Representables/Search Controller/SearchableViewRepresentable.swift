@@ -8,6 +8,7 @@
 import SwiftUI
 import Combine
 
+#if targetEnvironment(macCatalyst) || os(iOS)
 public extension View {
     func navigationBarSearch(_ searchText: Binding<String>) -> some View {
         return overlay(SearchableViewRepresentable(text: searchText).frame(width: 0, height: 0))
@@ -93,3 +94,4 @@ struct SearchableViewRepresentable_Previews: PreviewProvider {
         }
     }
 }
+#endif
